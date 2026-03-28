@@ -1,0 +1,139 @@
+spring:
+  application:
+    name: pawcare-backend
+
+  # ── PostgreSQL ──────────────────────────────────────────
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pawcare}
+    username: ${DB_USER:pawcare}
+    password: ${DB_PASS:pawcare}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  # ── JPA ────────────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway manages schema — never let Hibernate touch it
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        envers:
+          audit_table_suffix: _aud
+          store_data_at_delete: true  # keep data snapshot on soft-delete audit rows
+
+  # ── Flyway ─────────────────────────────────────────────
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # ── RabbitMQ ───────────────────────────────────────────
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:admin}
+    password: ${RABBIT_PASS:password}
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 2000
+          max-attempts: 3
+          multiplier: 2.0
+        default-requeue-rejected: false  # send to DLQ after max-attempts
+
+  # ── Mail ───────────────────────────────────────────────
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:noreply@pawcare.com}
+    password: ${MAIL_PASS:changeme}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+  # ── OAuth2 ─────────────────────────────────────────────
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:changeme}
+            client-secret: ${GOOGLE_CLIENT_SECRET:changeme}
+            scope: openid,email,profile
+            redirect-uri: "{baseUrl}/api/v1/auth/oauth2/callback/{registrationId}"
+          github:
+            client-id: ${GITHUB_CLIENT_ID:changeme}
+            client-secret: ${GITHUB_CLIENT_SECRET:changeme}
+            scope: user:email,read:user
+            redirect-uri: "{baseUrl}/api/v1/auth/oauth2/callback/{registrationId}"
+          facebook:
+            client-id: ${FACEBOOK_CLIENT_ID:changeme}
+            client-secret: ${FACEBOOK_CLIENT_SECRET:changeme}
+            scope: email,public_profile
+            redirect-uri: "{baseUrl}/api/v1/auth/oauth2/callback/{registrationId}"
+
+# ── App custom properties ───────────────────────────────
+pawcare:
+  jwt:
+    secret: ${JWT_SECRET:changeme-use-a-very-long-secret-in-production-min-256-bits}
+    access-token-expiry-ms: 900000        # 15 minutes
+    refresh-token-expiry-ms: 604800000    # 7 days
+
+  oauth2:
+    # After OAuth2 success, redirect Flutter app via deep link
+    redirect-uri: ${OAUTH2_REDIRECT_URI:pawcare://oauth2/callback}
+    allowed-redirect-uris:
+      - pawcare://oauth2/callback
+      - http://localhost:3000/oauth2/callback   # web dev
+
+  notification:
+    email:
+      from: "PawCare <noreply@pawcare.com>"
+    sms:
+      provider: twilio
+      twilio:
+        account-sid: ${TWILIO_SID:changeme}
+        auth-token: ${TWILIO_TOKEN:changeme}
+        from-number: ${TWILIO_FROM:+10000000000}
+    push:
+      provider: fcm
+      fcm:
+        credentials-path: ${FCM_CREDENTIALS_PATH:classpath:fcm-credentials.json}
+
+  rabbitmq:
+    exchange: pawcare.notifications
+    queues:
+      email: notification.email
+      sms: notification.sms
+      push: notification.push
+      dlq: notification.dlq
+    routing-keys:
+      email: event.email
+      sms: event.sms
+      push: event.push
+
+# ── OpenAPI ────────────────────────────────────────────
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    show-common-extensions: true
+  show-actuator: false
+
+# ── Logging ────────────────────────────────────────────
+logging:
+  level:
+    com.pawcare: DEBUG
+    org.springframework.security: INFO
+    org.springframework.beans: INFO
+    org.hibernate.SQL: INFO
+
+# -- Actuator end points --
+management.endpoints.web.exposure.include: "*"

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family:sans-serif;background:#FDF6EE;margin:0;padding:20px">
+  <div style="max-width:520px;margin:auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(255,107,53,.12)">
+    <div style="background:linear-gradient(135deg,#FFCA3A,#FF6B35);padding:32px;text-align:center">
+      <div style="font-size:48px">📅</div>
+      <h1 style="color:white;margin:8px 0 0;font-size:22px">Appointment Confirmed!</h1>
+    </div>
+    <div style="padding:28px">
+      <p style="color:#2E1A00;font-size:16px">Great news! Your appointment has been confirmed.</p>
+      <div style="background:#FFF7F3;border-radius:14px;padding:16px;margin:16px 0">
+        <p style="margin:4px 0;color:#6B4226">🐾 <strong>Pet:</strong> <span th:text="${petName}">Max</span></p>
+        <p style="margin:4px 0;color:#6B4226">👩‍⚕️ <strong>Vet:</strong> <span th:text="${vetName}">Dr. Emily Chen</span></p>
+        <p style="margin:4px 0;color:#6B4226">🕐 <strong>When:</strong> <span th:text="${scheduledAt}">TBD</span></p>
+        <p style="margin:4px 0;color:#6B4226">📋 <strong>Reason:</strong> <span th:text="${reason}">Checkup</span></p>
+      </div>
+      <p style="color:#B07A55;font-size:12px;text-align:center">PawCare — Caring for your pets, always.</p>
+    </div>
+  </div>
+</body>
+</html>

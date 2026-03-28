@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="font-family:sans-serif;background:#FDF6EE;margin:0;padding:20px">
+  <div style="max-width:520px;margin:auto;background:white;border-radius:20px;overflow:hidden">
+    <div style="background:linear-gradient(135deg,#FF6B35,#FF9A5C);padding:32px;text-align:center">
+      <div style="font-size:48px">💉</div>
+      <h1 style="color:white;margin:8px 0 0;font-size:22px">Vaccination Due Soon</h1>
+    </div>
+    <div style="padding:28px">
+      <p style="color:#2E1A00"><strong th:text="${petName}">Your pet</strong>'s 
+        <strong th:text="${vaccineName}">vaccination</strong> is due on 
+        <strong th:text="${dueDate}">soon</strong>.</p>
+      <p style="color:#6B4226">Please book an appointment to keep your pet up to date and healthy!</p>
+      <p style="color:#B07A55;font-size:12px;text-align:center">PawCare — Caring for your pets, always.</p>
+    </div>
+  </div>
+</body>
+</html>

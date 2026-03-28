@@ -1,0 +1,21 @@
+# Flutter/Dart/Pub related
+.dart_tool/
+.pub-cache/
+.pub/
+/build/
+.flutter-plugins-dependencies
+flutter*.log
+analysis_options.yaml
+devtools_options.yaml
+pubspec.lock
+
+# Directories related to platforms
+android/
+linux/
+web/
+ios/
+
+# Miscellaneous
+.git/
+.idea/
+.metadata
